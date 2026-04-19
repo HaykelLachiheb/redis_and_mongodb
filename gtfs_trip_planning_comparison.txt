@@ -1,0 +1,77 @@
+GTFS Trip Planning: Redis vs MongoDB
+====================================
+
+1. Introduction to GTFS Data
+----------------------------
+GTFS (General Transit Feed Specification) is a standardized format for public transportation schedules and geographic information. It includes:
+- Routes
+- Stops and stations
+- Trip schedules
+- Service calendars
+- Fare information
+- Agency details
+
+GTFS data is used for trip planning by enabling applications to find optimal routes, display schedules, suggest transfers, and calculate fares/travel times.
+
+2. Overview of Redis and MongoDB
+--------------------------------
+- Redis: In-memory key-value store, fast data retrieval, supports data structures, pub/sub, TTL, persistence options.
+- MongoDB: Document-oriented NoSQL database, stores JSON-like documents, supports rich queries, indexing, aggregation, geospatial queries, replication, sharding.
+
+Differences from SQL databases:
+- Schema-less, horizontally scalable, no complex joins/transactions.
+
+3. Benchmarking Criteria
+------------------------
+- Data ingestion speed
+- Query latency
+- Throughput
+- Scalability
+- Resource usage
+- Ease of development/maintenance
+
+Benchmarking is important to ensure the database meets real-world application needs.
+
+4. Data Ingestion and Storage
+-----------------------------
+- Redis: Parse GTFS CSVs, store as hashes/sets (e.g., stop:{id} → stop details).
+- MongoDB: Import GTFS CSVs as collections (e.g., stops, routes, trips).
+
+Redis is key-value and in-memory; MongoDB is document-based and persistent.
+
+5. Query Performance
+--------------------
+- Redis: Fast for simple lookups, complex queries require custom logic.
+- MongoDB: Supports rich queries and geospatial search.
+
+Example queries:
+- Next departures from a stop
+- Routes between two points
+
+6. Scalability and Efficiency
+-----------------------------
+- Redis: Scales via clustering, memory-bound.
+- MongoDB: Scales via sharding, disk-based, supports large datasets.
+
+Recommendation: MongoDB for large-scale trip planning; Redis for caching/real-time analytics.
+
+7. Practical Application
+------------------------
+Design a trip planning app with MongoDB:
+1. Ingest GTFS data into collections.
+2. Create indexes on key fields.
+3. Build API endpoints for nearby stops and trip queries.
+4. Use aggregation pipelines for query logic.
+5. Display results in frontend.
+
+8. Conclusion
+-------------
+| Feature         | Redis                | MongoDB                |
+|-----------------|---------------------|------------------------|
+| Speed           | In-memory, very fast | Fast, disk-based       |
+| Querying        | Simple lookups       | Rich queries           |
+| Scalability     | Memory-bound         | Sharding, disk-based   |
+| Data Model      | Key-value            | Document-oriented      |
+| Use Case        | Caching, analytics   | General-purpose        |
+
+MongoDB is preferred for full-featured trip planning; Redis is best for caching or real-time lookups.
